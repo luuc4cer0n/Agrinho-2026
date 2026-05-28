@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AgroSustentável | Produzir com responsabilidade, inovar com consciência</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js para gráficos interativos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8faf6;
+            color: #1e2f2c;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* container geral */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header e navegação */
+        header {
+            background: #0f3b2c;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo h2 {
+            font-weight: 700;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #c9e265;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            transition: all 0.3s;
+        }
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links li a:hover {
+            color: #c9e265;
+            border-bottom: 2px solid #c9e265;
+            padding-bottom: 4px;
+        }
+
+        /* menu hamburguer */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* banner principal */
+        .hero {
+            background: linear-gradient(135deg, #1c6e43 0%, #0a3b2a 100%);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        .btn {
+            background-color: #c9e265;
+            color: #0f3b2c;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #c9e265;
+            color: #c9e265;
+        }
+        .btn-outline:hover {
+            background: #c9e265;
+            color: #0f3b2c;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+            background-color: #b5d64a;
+        }
+
+        /* seções gerais */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #dee6db;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1c4d3a;
+        }
+        .section-sub {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            color: #4a5b55;
+        }
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            flex: 1 1 280px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #e2ebdb;
+        }
+        .card i {
+            font-size: 2.5rem;
+            color: #2a7f4e;
+            margin-bottom: 16px;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .card p {
+            color: #2d3e38;
+        }
+
+        /* gráfico canvas */
+        .graph-box {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+        canvas {
+            max-height: 300px;
+            width: 100%;
+        }
+
+        /* quiz e calculadora */
+        .interactive-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .quiz-card, .calc-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            flex: 1;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        }
+        .quiz-question {
+            font-weight: 600;
+            margin: 15px 0 10px;
+        }
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            background: #f0f4ec;
+            padding: 8px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .quiz-option.selected {
+            background: #c9e265;
+            color: #0f3b2c;
+            font-weight: bold;
+        }
+        .calc-field {
+            margin-bottom: 15px;
+        }
+        .calc-field label {
+            font-weight: 500;
+            display: block;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ccc;
+            margin-top: 6px;
+        }
+        .feedback {
+            margin-top: 15px;
+            font-style: italic;
+            background: #eef3ea;
+            padding: 12px;
+            border-radius: 20px;
+        }
+        button.small-btn {
+            background: #0f3b2c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        /* galeria / mapa fictício */
+        .map-placeholder {
+            background: #cfdec4;
+            height: 240px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c5a45;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        footer {
+            background: #0e2c21;
+            color: #cddfd3;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .social-icons a {
+            color: white;
+            margin: 0 12px;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: #0f3b2c;
+                padding: 20px 0;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar container" style="max-width:1280px; margin:0 auto; width:100%">
+        <div class="logo"><h2>Agro<span>Sustentável</span></h2></div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#producao">Produção</a></li>
+            <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+            <li><a href="#desafios">Desafios</a></li>
+            <li><a href="#solucoes">Soluções</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- HOME / Banner -->
+    <section id="home" style="padding:0;">
+        <div class="hero">
+            <h1>🌱 Produzir com responsabilidade, inovar com consciência</h1>
+            <p>Equilíbrio entre produtividade agrícola e preservação ambiental: o caminho para alimentar o mundo sem comprometer o amanhã.</p>
+            <a href="#producao" class="btn">Explorar tecnologias <i class="fas fa-arrow-right"></i></a>
+            <div style="margin-top: 30px;">
+                <img src="https://placehold.co/900x400/e9f2e6/2d6a4f?text=Drone+sobre+Lavoura+Sustentável" alt="drone sobre lavoura verde" style="max-width:100%; border-radius: 32px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 1 – Produção Agrícola -->
+    <section id="producao">
+        <div class="container">
+            <h2 class="section-title">🚜 Produção Agrícola & Inovação</h2>
+            <p class="section-sub">Crescimento econômico aliado à tecnologia de ponta. O agro brasileiro é referência mundial.</p>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-chart-line"></i><h3>Impacto Econômico</h3><p>Agronegócio representa ~24% do PIB brasileiro, gerando milhões de empregos e liderando exportações.</p></div>
+                <div class="card"><i class="fas fa-microchip"></i><h3>Agricultura de Precisão</h3><p>Sensores, GPS e análise de dados para reduzir desperdícios de insumos e aumentar produtividade.</p></div>
+                <div class="card"><i class="fas fa-tint"></i><h3>Irrigação Inteligente</h3><p>Sistemas automatizados que ajustam a água conforme necessidade hídrica, economizando até 40%.</p></div>
+                <div class="card"><i class="fas fa-drone"></i><h3>Drones no Campo</h3><p>Monitoramento aéreo, mapeamento de pragas e nutrição vegetal em tempo real.</p></div>
+            </div>
+            <div class="graph-box">
+                <h3 style="text-align:center;">📊 Produtividade & Redução de Impacto (dados ilustrativos)</h3>
+                <canvas id="prodChart" width="400" height="200"></canvas>
+                <p style="font-size:0.8rem; text-align:center;">Fonte: referências agro sustentável - evolução com tecnologias verdes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 2 – Sustentabilidade -->
+    <section id="sustentabilidade">
+        <div class="container">
+            <h2 class="section-title">🌿 Sustentabilidade no Campo</h2>
+            <p class="section-sub">Técnicas regenerativas, energias limpas e certificações que protegem solo, água e biodiversidade.</p>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-seedling"></i><h3>Rotação de Culturas</h3><p>Preserva a fertilidade do solo, reduz pragas e aumenta sequestro de carbono.</p></div>
+                <div class="card"><i class="fas fa-solar-panel"></i><h3>Energia Renovável</h3><p>Biogás, painéis solares e eólica descentralizam a matriz energética rural.</p></div>
+                <div class="card"><i class="fas fa-leaf"></i><h3>ILPF (Integração Lavoura-Pecuária-Floresta)</h3><p>Recupera áreas degradadas e aumenta produtividade com harmonia ecológica.</p></div>
+                <div class="card"><i class="fas fa-certificate"></i><h3>Certificações Verdes</h3><p>Selos como Rainforest Alliance e Orgânico Brasil incentivam boas práticas.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 3 – Desafios Ambientais -->
+    <section id="desafios">
+        <div class="container">
+            <h2 class="section-title">⚠️ Desafios Ambientais</h2>
+            <p class="section-sub">O avanço agrícola sem planejamento gera impactos críticos. Conheça os principais obstáculos.</p>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-tree"></i><h3>Desmatamento</h3><p>Expansão da fronteira agrícola sem manejo causa perda de florestas e biodiversidade.</p></div>
+                <div class="card"><i class="fas fa-water"></i><h3>Uso da Água</h3><p>Irrigação excessiva compromete aquíferos e rios; gestão hídrica é emergencial.</p></div>
+                <div class="card"><i class="fas fa-smog"></i><h3>Emissões de Carbono</h3><p>Máquinas agrícolas, fertilizantes e transporte contribuem para o aquecimento global.</p></div>
+                <div class="card"><i class="fas fa-tractor"></i><h3>Degradação do Solo</h3><p>Monoculturas intensivas esgotam nutrientes e favorecem erosão.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 4 – Soluções e Perspectivas + casos de sucesso -->
+    <section id="solucoes">
+        <div class="container">
+            <h2 class="section-title">💡 Soluções Inovadoras & Perspectivas</h2>
+            <p class="section-sub">Agricultura regenerativa, bioinsumos e projetos que equilibram produtividade e conservação.</p>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-recycle"></i><h3>Agricultura Regenerativa</h3><p>Práticas que recuperam solos, aumentam matéria orgânica e sequestram carbono.</p></div>
+                <div class="card"><i class="fas fa-chart-simple"></i><h3>Bioeconomia</h3><p>Uso de resíduos para bioprodutos, biogás e fertilizantes orgânicos.</p></div>
+                <div class="card"><i class="fas fa-globe-americas"></i><h3>Casos de Sucesso</h3><p>Fazenda São Jorge (MT) reduziu emissões em 35% com ILPF + energia solar.</p></div>
+            </div>
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt" style="font-size:2rem; margin-right:12px;"></i> Mapa interativo: +150 propriedades sustentáveis certificadas no Brasil (simulação)
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 5 – Engajamento: Quiz + Calculadora + Formulário de contato (agrupado) -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title">🌎 Engajamento & Conscientização</h2>
+            <p class="section-sub">Participe do Quiz, calcule seu impacto ambiental e envie suas dúvidas. Juntos por um agro + verde.</p>
+
+            <div class="interactive-row">
+                <!-- QUIZ INTERATIVO -->
+                <div class="quiz-card">
+                    <h3><i class="fas fa-question-circle"></i> Quiz: Práticas Sustentáveis</h3>
+                    <div id="quiz-container">
+                        <div class="quiz-question">1. Qual prática ajuda a fixar carbono e melhora o solo?</div>
+                        <div class="quiz-option" data-q="0" data-val="0">Monocultura extensiva</div>
+                        <div class="quiz-option" data-q="0" data-val="1">Integração Lavoura-Pecuária-Floresta (ILPF)</div>
+                        <div class="quiz-option" data-q="0" data-val="2">Queimada controlada</div>
+                        <div class="quiz-question">2. Qual tecnologia reduz o desperdício de água na irrigação?</div>
+                        <div class="quiz-option" data-q="1" data-val="0">Aspersão convencional fixa</div>
+                        <div class="quiz-option" data-q="1" data-val="1">Irrigação inteligente com sensores de umidade</div>
+                        <div class="quiz-option" data-q="1" data-val="2">Inundação de sulcos</div>
+                        <div class="quiz-question">3. Fonte de energia renovável no campo inclui:</div>
+                        <div class="quiz-option" data-q="2" data-val="0">Diesel</div>
+                        <div class="quiz-option" data-q="2" data-val="1">Biogás e painéis solares</div>
+                        <div class="quiz-option" data-q="2" data-val="2">Carvão mineral</div>
+                    </div>
+                    <button class="small-btn" id="submitQuiz">Verificar respostas</button>
+                    <div id="quizFeedback" class="feedback" style="margin-top:12px;"></div>
+                </div>
+
+                <!-- CALCULADORA DE IMPACTO AMBIENTAL (simples) -->
+                <div class="calc-card">
+                    <h3><i class="fas fa-calculator"></i> Calculadora de Impacto Ambiental</h3>
+                    <div class="calc-field">
+                        <label>🌾 Área cultivada (hectares):</label>
+                        <input type="number" id="area" value="100" step="10">
+                    </div>
+                    <div class="calc-field">
+                        <label>💧 Consumo médio de água (m³/ha/ano):</label>
+                        <input type="number" id="agua" value="4500">
+                    </div>
+                    <div class="calc-field">
+                        <label>⛽ Combustível (litros diesel/ha/ano):</label>
+                        <input type="number" id="combustivel" value="180">
+                    </div>
+                    <button class="small-btn" id="calcImpacto">Calcular Pegada Estimada</button>
+                    <div id="impactoResult" class="feedback">
+                        <strong>Resultado:</strong> Preencha os dados e calcule.
+                    </div>
+                    <p style="font-size:12px; margin-top:8px;">*Estimativa simplificada para conscientização (emissões CO₂ + água).</p>
+                </div>
+            </div>
+
+            <!-- Formulário de contato e mensagem -->
+            <div style="margin-top: 50px; background: white; border-radius: 28px; padding: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+                <h3><i class="fas fa-envelope"></i> Envie sua mensagem ou dúvida</h3>
+                <form id="contactForm">
+                    <div style="display: flex; gap: 20px; flex-wrap:wrap; margin:20px 0;">
+                        <input type="text" id="nome" placeholder="Seu nome" style="flex:1;" required>
+                        <input type="email" id="email" placeholder="Seu e-mail" style="flex:1;" required>
+                    </div>
+                    <textarea id="mensagem" rows="3" placeholder="Compartilhe suas ideias, dúvidas ou sugestões sobre agronegócio sustentável..." style="width:100%; border-radius:24px; padding:12px;"></textarea>
+                    <button type="submit" class="btn" style="margin-top:16px;">Enviar mensagem <i class="fas fa-paper-plane"></i></button>
+                    <div id="formFeedback"></div>
+                </form>
+                <p class="feedback" style="margin-top:16px;"><i class="fas fa-leaf"></i> "A pergunta que move nosso site: <strong>Como podemos avançar no agronegócio sem comprometer os recursos naturais das próximas gerações?</strong>"</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="margin:20px 0 10px;">© 2025 AgroSustentável | Educação ambiental para um futuro regenerativo</p>
+        <p>Créditos: Dados referência de práticas sustentáveis - Projeto integrador front-end.</p>
+        <p><i class="fas fa-charging-station"></i> <i class="fas fa-seedling"></i> Conectando tecnologia, responsabilidade e campo.</p>
+    </div>
+</footer>
+
+<script>
+    // menu responsivo hamburguer
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    // gráfico de produtividade e redução de emissões (exemplo)
+    const ctx = document.getElementById('prodChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+            datasets: [
+                {
+                    label: 'Produtividade (ton/ha) média soja',
+                    data: [3.1, 3.3, 3.5, 3.6, 3.8, 4.0],
+                    backgroundColor: '#4c9f70',
+                    borderRadius: 10,
+                },
+                {
+                    label: 'Redução de emissões (kg CO₂eq/ha)',
+                    data: [100, 95, 88, 79, 70, 62],
+                    backgroundColor: '#c9e265',
+                    borderRadius: 10,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { position: 'top' }
+            }
+        }
+    });
+
+    // ---------- QUIZ ----------
+    const quizOptions = document.querySelectorAll('.quiz-option');
+    const userSelections = {0: null, 1: null, 2: null};
+
+    quizOptions.forEach(opt => {
+        opt.addEventListener('click', (e) => {
+            const qIndex = parseInt(opt.getAttribute('data-q'));
+            const value = parseInt(opt.getAttribute('data-val'));
+            userSelections[qIndex] = value;
+            // estilizar seleção
+            const parentDiv = opt.parentNode;
+            const siblings = parentDiv.querySelectorAll('.quiz-option');
+            siblings.forEach(sib => {
+                if (sib.getAttribute('data-q') == qIndex) {
+                    sib.classList.remove('selected');
+                }
+            });
+            opt.classList.add('selected');
+        });
+    });
+
+    document.getElementById('submitQuiz').addEventListener('click', () => {
+        const respostasCorretas = [1, 1, 1]; // ILPF, Irrigação inteligente, Biogás/solar
+        let acertos = 0;
+        for (let i = 0; i <= 2; i++) {
+            if (userSelections[i] === respostasCorretas[i]) acertos++;
+        }
+        let feedbackMsg = `Você acertou ${acertos} de 3 questões. `;
+        if (acertos === 3) feedbackMsg += "Parabéns! Você conhece práticas sustentáveis! 🌟";
+        else if (acertos >= 1) feedbackMsg += "Que tal explorar mais sobre ILPF, irrigação inteligente e energias renováveis? 🌱";
+        else feedbackMsg += "Acompanhe nosso conteúdo para aprender sobre agricultura regenerativa! 💚";
+        document.getElementById('quizFeedback').innerHTML = `<i class="fas fa-check-circle"></i> ${feedbackMsg}`;
+    });
+
+    // Calculadora de impacto ambiental simples (emissões CO2 + consumo água)
+    function calcularImpacto() {
+        let area = parseFloat(document.getElementById('area').value);
+        let aguaPorHa = parseFloat(document.getElementById('agua').value);
+        let dieselPorHa = parseFloat(document.getElementById('combustivel').value);
+        if (isNaN(area)) area = 0;
+        if (isNaN(aguaPorHa)) aguaPorHa = 0;
+        if (isNaN(dieselPorHa)) dieselPorHa = 0;
+        const totalAgua = area * aguaPorHa; // m³
+        const emissaoDiesel = dieselPorHa * area * 2.68; // kg CO2 por litro diesel aprox
+        const pegadaCarbono = emissaoDiesel; // simplificado sem fertilizantes
+        const resultadoHTML = `<strong>🌍 Estimativa anual:</strong><br>
+                                💧 Consumo total de água: ${totalAgua.toFixed(0)} m³<br>
+                                🌫️ Emissões de CO₂ (diesel): ${pegadaCarbono.toFixed(0)} kg CO₂eq<br>
+                                📉 Dica: tecnologias como energia solar + irrigação inteligente reduzem impacto em até 40%.`;
+        document.getElementById('impactoResult').innerHTML = resultadoHTML;
+    }
+    document.getElementById('calcImpacto').addEventListener('click', calcularImpacto);
+    calcularImpacto(); // inicializa com valores padrão
+
+    // Formulário de contato (simulação)
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const mensagem = document.getElementById('mensagem').value.trim();
+        if (!nome || !email || !mensagem) {
+            formFeedback.innerHTML = '<div class="feedback" style="background:#ffe6e6;">❌ Preencha todos os campos.</div>';
+            return;
+        }
+        formFeedback.innerHTML = '<div class="feedback" style="background:#e0f2e9;">✅ Mensagem enviada com sucesso! Agradecemos pela participação. 🌾</div>';
+        contactForm.reset();
+        setTimeout(() => { formFeedback.innerHTML = ''; }, 4000);
+    });
+    
+    // navegação suave + efeito
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
+```
